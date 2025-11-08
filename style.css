@@ -1,0 +1,757 @@
+/*==========================================================
+| 1. RESET, FONT, DAN UTILITIES
+|===========================================================*/
+
+/* Global Colors:
+    --primary-blue: #4a90e2;
+    --secondary-orange: #f5a623;
+    --text-dark: #333;
+    --text-grey: #555;
+    --success-green: #2ecc71;
+*/
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #333;
+  background-color: #ffffff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/*==========================================================
+| 2. TOMBOL DASAR (BUTTONS)
+|===========================================================*/
+
+.btn {
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+  display: inline-block;
+}
+
+.btn-primary {
+  background-color: #4a90e2; /* Warna Biru Primer */
+  color: white;
+  border: 1px solid #4a90e2;
+}
+
+.btn-primary:hover {
+  background-color: #357abd;
+  border-color: #357abd;
+}
+
+.btn-cta {
+  background-color: #f5a623; /* Warna Kuning/Oranye Mencolok */
+  color: white;
+  padding: 12px 25px; /* Diperbarui dari 15px 30px menjadi 12px 25px */
+  font-size: 1em; /* Diperbarui dari 1.1em menjadi 1em */
+  border: 1px solid #f5a623;
+}
+
+.btn-cta:hover {
+  background-color: #e0911a;
+  border-color: #e0911a;
+}
+
+.btn-submit {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+/*==========================================================
+| 3. HEADER & NAVIGASI
+|===========================================================*/
+
+.main-header {
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  /* Menggunakan Flexbox untuk menyusun Logo, Navigasi, dan Tombol */
+  display: flex;
+  justify-content: space-between; /* Memisahkan grup kiri dan kanan */
+  align-items: center;
+  padding: 15px 0;
+}
+
+.main-nav {
+  margin: 0;
+  /* Memberikan sedikit ruang di antara nav dan tombol Login/CTA */
+  margin-right: 20px;
+}
+
+/* PERBAIKAN: Memberikan jarak yang lebih baik antara logo dan navigasi */
+.logo {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #4a90e2;
+  margin-right: 40px; /* Jarak antara Logo dan Navigasi */
+}
+
+/* ==== ATURAN BARU DI SINI ==== */
+.logo a {
+  text-decoration: none;
+  color: inherit; /* Mewarisi warna biru dari class .logo */
+}
+/* ==== AKHIR ATURAN BARU ==== */
+
+/* Jarak antar link di dalam main-nav */
+.main-nav a {
+  text-decoration: none;
+  color: #333;
+  margin: 0 15px; /* Memberi jarak horizontal yang konsisten */
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.main-nav a:hover {
+  color: #4a90e2;
+}
+
+/* Link Login Klien */
+.nav-link-login {
+  text-decoration: none;
+  color: #333;
+  margin-right: 20px; /* Jarak antara Login dan Tombol CTA */
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-link-login:hover {
+  color: #4a90e2;
+}
+
+/*==========================================================
+| 4. HERO SECTION (index.html)
+|===========================================================*/
+
+.hero-section {
+  background-color: #f7f9fc;
+  padding: 80px 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-text {
+  flex: 1;
+  text-align: left;
+}
+
+.hero-text h1 {
+  font-size: 3.2em; /* Diperbarui dari 3em menjadi 3.2em */
+  line-height: 1.2; /* Menambahkan line-height untuk kerapihan */
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.hero-text p {
+  font-size: 1em; /* Diperbarui dari 1.2em menjadi 1em */
+  color: #444; /* Diperbarui dari #555 menjadi #444 */
+  line-height: 1.6; /* Menambahkan line-height */
+  margin-bottom: 30px;
+}
+
+/* ==== KODE UNTUK GAMBAR HERO ==== */
+.hero-mockup {
+  flex: 1;
+  height: 350px; /* DIUBAH: dari 200px menjadi 350px agar lebih tinggi */
+  border-radius: 15px; /* Diperbarui dari 10px */
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Menambahkan box-shadow */
+}
+
+/* Aturan baru untuk gambar di dalam mockup */
+.hero-mockup img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* ==== AKHIR KODE GAMBAR HERO ==== */
+
+/*==========================================================
+| 5. SECTION UMUM & GRID LAYOUTS
+|===========================================================*/
+
+section {
+  padding: 60px 0;
+  text-align: center;
+}
+
+section h2 {
+  font-size: 2em;
+  margin-bottom: 40px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.service-card {
+  background-color: white;
+  padding: 30px 20px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.service-card i {
+  font-size: 2.5em;
+  color: #4a90e2;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  font-size: 1.2em;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-size: 0.9em;
+  color: #555;
+}
+
+.portfolio-section {
+  background-color: #f7f9fc;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.portfolio-card {
+  text-align: left;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s;
+}
+
+.portfolio-card:hover {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.project-image {
+  height: 200px;
+  background-color: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.project-tag {
+  display: inline-block;
+  background-color: #e0f7fa;
+  color: #00bcd4;
+  padding: 5px 10px;
+  font-size: 0.8em;
+  margin: 15px 0 5px 15px;
+  border-radius: 3px;
+}
+
+.portfolio-card h4 {
+  margin: 5px 15px 15px;
+}
+
+/*==========================================================
+| 6. PROSES KERJA (index.html)
+|===========================================================*/
+
+.process-flow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 50px;
+}
+
+.step {
+  flex-basis: 20%;
+  position: relative;
+  padding: 0 10px;
+}
+
+.step-number {
+  display: block;
+  width: 40px;
+  height: 40px;
+  background-color: #4a90e2;
+  color: white;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  line-height: 40px;
+  font-size: 1.2em;
+}
+
+.arrow {
+  font-size: 2em;
+  color: #ccc;
+  flex-basis: 5%;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+/*==========================================================
+| 7. PRICING TABLE (pricing.html)
+|===========================================================*/
+
+.pricing-section {
+  padding: 80px 0;
+  background-color: #f7f9fc;
+  text-align: center;
+}
+
+.pricing-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.pricing-card {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  max-width: 350px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card.standard {
+  border: 3px solid #f5a623;
+  transform: scale(1.05);
+}
+
+.package-title {
+  font-size: 1.8em;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.package-price {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: #4a90e2;
+  margin-bottom: 5px;
+}
+
+.package-duration {
+  color: #888;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.feature-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  color: #555;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+}
+
+.feature-list li:last-child {
+  border-bottom: none;
+}
+
+.feature-list li .check {
+  color: #2ecc71;
+  margin-right: 10px;
+  font-size: 1.2em;
+}
+
+.btn-package-cta {
+  width: 100%;
+  display: block;
+  margin-top: 20px;
+  font-size: 1.1em;
+  padding: 15px 0;
+}
+
+/*==========================================================
+| 8. FORMULIR (inquiry.html)
+|===========================================================*/
+
+.inquiry-container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: white;
+  text-align: left;
+}
+
+.inquiry-container h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #4a90e2;
+}
+
+.inquiry-container p {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 1em;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/*==========================================================
+| 8.5. LOGIN KLIEN (login.html) - DITAMBAHKAN
+|===========================================================*/
+
+.login-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: white;
+  text-align: center;
+}
+
+.login-container h2 {
+  color: #4a90e2;
+  margin-bottom: 25px;
+}
+
+.login-form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.login-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.login-form-group input[type="text"],
+.login-form-group input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 1em;
+}
+
+.btn-login {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+  padding: 12px 0;
+  font-size: 1em;
+}
+
+.forgot-password {
+  display: block;
+  margin-top: 15px;
+  font-size: 0.9em;
+  color: #4a90e2;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/*==========================================================
+| 9. SUCCESS PAGE (inquiry_sukses.html)
+|===========================================================*/
+
+.success-container {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 40px;
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  border-top: 5px solid #2ecc71; /* Garis Hijau Sukses */
+}
+
+.success-icon {
+  font-size: 5em;
+  color: #2ecc71;
+  margin-bottom: 20px;
+}
+
+.success-container h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.success-container p {
+  color: #555;
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.btn-back-home {
+  background-color: #4a90e2;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.btn-back-home:hover {
+  background-color: #357abd;
+}
+
+/*==========================================================
+| 10. FOOTER
+|===========================================================*/
+
+.main-footer {
+  background-color: #222;
+  color: #ccc;
+  padding-top: 40px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  padding-bottom: 40px;
+  align-items: flex-start;
+}
+
+.footer-col {
+  flex-basis: 30%;
+}
+
+.footer-col h4 {
+  color: white;
+  margin-bottom: 15px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  display: block;
+  margin-bottom: 8px;
+  transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+  color: #4a90e2;
+}
+
+.copyright {
+  background-color: #111;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9em;
+  color: #888;
+}
+
+/*==========================================================
+| 11. MEDIA QUERIES (RESPONSIVE DESIGN)
+|===========================================================*/
+
+@media (max-width: 1050px) {
+  /* PERBAIKAN: Penyesuaian Navigasi pada layar laptop/desktop kecil */
+  .logo {
+    margin-right: 20px;
+  }
+
+  .main-nav a {
+    margin: 0 10px;
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 992px) {
+  /* Penyesuaian untuk Pricing Table */
+  .pricing-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pricing-card {
+    max-width: 80%;
+    margin-bottom: 20px;
+  }
+
+  .pricing-card.standard {
+    transform: none; /* Hilangkan efek scale di mobile */
+  }
+
+  /* Mengubah navigasi menjadi stack di tablet untuk mencegah kelebihan baris */
+  .main-nav {
+    display: none;
+  }
+
+  .header-content {
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: 768px) {
+  /* PERBAIKAN ERROR KETIK: 'max-w.css' menjadi 'max-width' */
+  .header-content {
+    /* Kembali ke pengaturan semula di mobile */
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    margin-top: 15px;
+    text-align: center;
+    display: block; /* Tampilkan lagi di mobile, tetapi di bawah */
+  }
+
+  .main-nav a {
+    margin: 0 5px;
+    display: inline-block;
+    font-size: 0.9em;
+  }
+
+  /* Penyesuaian Login & CTA di Mobile */
+  .nav-link-login,
+  .btn-primary {
+    margin: 5px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+  }
+
+  .hero-text {
+    text-align: center; /* Teks Hero rata tengah di mobile */
+  }
+
+  .hero-text h1 {
+    font-size: 2.2em;
+  }
+
+  .hero-mockup {
+    height: 250px;
+  }
+
+  .service-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-flow {
+    flex-direction: column;
+  }
+
+  .step {
+    flex-basis: 100%;
+    padding: 10px 0;
+  }
+
+  .arrow {
+    transform: rotate(90deg);
+    margin: 10px 0;
+    flex-basis: auto;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-col {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .footer-col ul {
+    text-align: center;
+  }
+}

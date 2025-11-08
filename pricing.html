@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Paket Harga | Digital Canvas</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* CSS Tambahan untuk Pricing Table */
+      .pricing-section {
+        padding: 80px 0;
+        background-color: #f7f9fc;
+        text-align: center;
+      }
+      .pricing-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 40px;
+      }
+      .pricing-card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        flex: 1;
+        max-width: 350px;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .pricing-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+      .pricing-card.standard {
+        /* Menekankan Paket Standar */
+        border: 3px solid #4a90e2;
+        transform: scale(1.05);
+      }
+
+      .package-title {
+        font-size: 1.8em;
+        color: #333;
+        margin-bottom: 10px;
+      }
+      .package-price {
+        font-size: 2.5em;
+        font-weight: 700;
+        color: #4a90e2;
+        margin-bottom: 5px;
+      }
+      .package-duration {
+        color: #888;
+        margin-bottom: 30px;
+        font-weight: 500;
+      }
+      .feature-list {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 30px;
+        text-align: left;
+      }
+      .feature-list li {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+        color: #555;
+        font-weight: 400;
+        display: flex;
+        align-items: center;
+      }
+      .feature-list li:last-child {
+        border-bottom: none;
+      }
+      .feature-list li .check {
+        color: #2ecc71;
+        margin-right: 10px;
+        font-size: 1.2em;
+      }
+      .btn-package-cta {
+        width: 100%;
+        display: block;
+        margin-top: 20px;
+        font-size: 1.1em;
+        padding: 15px 0;
+      }
+
+      /* Media Query untuk Responsif */
+      @media (max-width: 992px) {
+        .pricing-grid {
+          flex-direction: column;
+          align-items: center;
+        }
+        .pricing-card {
+          max-width: 80%;
+          margin-bottom: 20px;
+        }
+        .pricing-card.standard {
+          transform: none; /* Hilangkan efek scale di mobile */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="container header-content">
+        <div class="logo">Digital Canvas</div>
+        <nav class="main-nav">
+          <a href="index.html#layanan">Layanan</a>
+          <a href="index.html#portofolio">Portofolio</a>
+          <a href="index.html#proses">Proses Kerja</a>
+          <a href="index.html#kontak">Kontak</a>
+        </nav>
+        <a href="login.html" class="nav-link-login">Login Klien</a>
+        <a href="inquiry.html" class="btn btn-primary">Dapatkan Penawaran</a>
+      </div>
+    </header>
+
+    <section class="pricing-section">
+      <div class="container">
+        <h2>Daftar Paket Layanan Kami [Image of pricing table structure]</h2>
+        <p style="font-size: 1.1em; color: #555">
+          Pilih paket yang paling sesuai dengan ambisi dan anggaran digital
+          bisnis Anda.
+        </p>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3 class="package-title">Paket Dasar</h3>
+            <div class="package-price">Rp 4.5 Jt</div>
+            <div class="package-duration">Perkiraan 2-4 Minggu</div>
+
+            <ul class="feature-list">
+              <li>
+                <span class="check">✅</span> Desain Kustom (1 Desain Utama)
+              </li>
+              <li>
+                <span class="check">✅</span> 5 Halaman Statis (Home, About,
+                Contact, dll.)
+              </li>
+              <li>
+                <span class="check">✅</span> Desain Responsif Mobile & Tablet
+              </li>
+              <li><span class="check">✅</span> Layanan SEO Dasar</li>
+              <li>
+                <span class="check">❌</span> Sistem Manajemen Konten (CMS)
+              </li>
+              <li><span class="check">❌</span> Integrasi Payment Gateway</li>
+            </ul>
+
+            <a
+              href="inquiry.html?paket=dasar"
+              class="btn btn-primary btn-package-cta"
+              >Pesan Paket Ini</a
+            >
+          </div>
+
+          <div class="pricing-card standard">
+            <h3 class="package-title" style="color: #4a90e2">Paket Standar</h3>
+            <div class="package-price">Rp 12 Jt</div>
+            <div class="package-duration">Perkiraan 4-8 Minggu</div>
+
+            <ul class="feature-list">
+              <li>
+                <span class="check">✅</span> Desain Kustom (UI/UX Lengkap)
+              </li>
+              <li>
+                <span class="check">✅</span> Hingga 15 Halaman + Blog System
+              </li>
+              <li>
+                <span class="check">✅</span> Desain Responsif Mobile & Tablet
+              </li>
+              <li>
+                <span class="check">✅</span> Layanan SEO Dasar + Optimasi
+                Kecepatan
+              </li>
+              <li>
+                <span class="check">✅</span> **Sistem Manajemen Konten (CMS)
+                Khusus**
+              </li>
+              <li><span class="check">❌</span> Integrasi Payment Gateway</li>
+            </ul>
+
+            <a
+              href="inquiry.html?paket=standar"
+              class="btn btn-cta btn-package-cta"
+              >Pesan Paket Ini</a
+            >
+          </div>
+
+          <div class="pricing-card">
+            <h3 class="package-title">Paket Premium</h3>
+            <div class="package-price">Rp 25 Jt+</div>
+            <div class="package-duration">Perkiraan 8-12 Minggu</div>
+
+            <ul class="feature-list">
+              <li>
+                <span class="check">✅</span> Desain Kustom & UX/UI Lanjutan
+              </li>
+              <li>
+                <span class="check">✅</span> Halaman Tidak Terbatas (Sesuai
+                Kebutuhan)
+              </li>
+              <li>
+                <span class="check">✅</span> Desain Responsif Mobile & Tablet
+              </li>
+              <li>
+                <span class="check">✅</span> Layanan SEO Penuh & Analitik
+              </li>
+              <li>
+                <span class="check">✅</span> Sistem Manajemen Konten (CMS)
+                Khusus
+              </li>
+              <li>
+                <span class="check">✅</span> **Integrasi Payment Gateway &
+                Logistik**
+              </li>
+            </ul>
+
+            <a
+              href="inquiry.html?paket=premium"
+              class="btn btn-primary btn-package-cta"
+              >Pesan Paket Ini</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="copyright">
+        &copy; 2025 Digital Canvas. Semua Hak Cipta Dilindungi.
+      </div>
+    </footer>
+  </body>
+</html>
